@@ -1,5 +1,7 @@
 # Azure Communication Services for Rust 📱
 
+> This is a fork of [AlexanderProd/azure-communications-rust](https://github.com/AlexanderProd/azure-communications-rust). The only change is the support of email attachments: the new method `send_mail_attached` and the type `Attachment` (see below). The method `send_mail` is unchanged.
+
 [![crates.io](https://img.shields.io/crates/v/azure-communications.svg)](https://crates.io/crates/azure-communications)
 [![dependency status](https://deps.rs/repo/github/AlexanderProd/azure-communications-rust/status.svg)](https://deps.rs/repo/github/AlexanderProd/azure-communications-rust)
 [![charls documentation](https://docs.rs/azure-communications/badge.svg)](https://docs.rs/azure-communications)
@@ -58,6 +60,10 @@ The program will attempt to send an email using the Azure Communications Service
 The `send_mail` method requires a sender address, a subject, an optional body, an optional HTML body, and a list of recipients. The sender address must be a valid email address and must be registered in the Azure Communication Services portal. More information can be found in the [official documentation](https://learn.microsoft.com/en-us/azure/communication-services/concepts/email/prepare-email-communication-resource).
 
 The recipient list must contain at least one recipient, and each recipient must have a valid email address, as well as an optional display name.
+
+### Sending an email with attachments (fork only)
+
+The method `send_mail_attached` takes the same parameters as `send_mail` and one more, a list of `Attachment` values (`Attachment::new(name, content_type, bytes)`). The content is encoded to `base64` inside the library. An empty list gives the same request as `send_mail`. Azure limits the total size of an email with its attachments, see the [official documentation](https://learn.microsoft.com/en-us/azure/communication-services/concepts/service-limits#email).
 
 ```rust
 use azure_communication::{AzureCommunicationsClient, types::Recipient};
